@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: scripts/build.sh [iosevka|google-sans-code|maple|all]   (run scripts/setup.sh once first)
+# Usage: scripts/build.sh [iosevka|google-sans-code|maple|commit-mono|all]   (run scripts/setup.sh once first)
 # Result: fonts/<family>/*.ttf   (intermediates live in .work/, git-ignored)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$HERE/.."; . "$ROOT/.work/env.sh"
@@ -38,6 +38,17 @@ maple() {     # Maple commits its compiled variable fonts, so no need to run its
   common_tail "$o" "Maple Mono Pro" MapleMonoPro "Version 7.000" maple-mono-pro --hint --ligatures
 }
 
+commit_mono() {  # upstream commits its variable font (wght 200-700, ital 0-1); the site's custom downloads are cut from it
+  local o="$W/commit-out" vf="$SRC/commit-mono/src/fonts/fontlab/CommitMonoV143-VF.ttf"; rm -rf "$o"
+  local W6=200,300,400,500,600,700
+  "$PY" "$STEP/mkstatic.py" "$vf" "$o/static" --weights $W6 --pin ital=0
+  "$PY" "$STEP/mkstatic.py" "$vf" "$o/static" --weights $W6 --pin ital=1 --italic --italic-angle -9.5
+  # Like commitmono.com's "Download custom for dev": turn stylistic sets on via calt. Site defaults (ss03 smart case,
+  # ss04 symbol spacing, ss05 smart kerning) plus its ligatures (ss01 <= != ===, ss02 arrows). cv01-cv11 stay opt-in.
+  "$PY" "$STEP/calt_features.py" "$o/static" --features ss01,ss02,ss03,ss04,ss05
+  common_tail "$o" "Commit Mono Pro" CommitMonoPro "Version 1.143" commit-mono-pro --hint --ligatures
+}
+
 common_tail() {  # $1 outdir $2 family $3 ps-prefix $4 version $5 fonts-dir-name [--hint] [--ligatures]
   local o=$1 fam=$2 ps=$3 ver=$4 dir=$5; shift 5; local hint=0 liga=""
   for x in "$@"; do [ "$x" = --hint ] && hint=1; [ "$x" = --ligatures ] && liga=--ligatures; done
@@ -54,7 +65,7 @@ common_tail() {  # $1 outdir $2 family $3 ps-prefix $4 version $5 fonts-dir-name
 }
 
 case "${1:-all}" in
-  iosevka) iosevka ;; google-sans-code) google_sans_code ;; maple) maple ;;
-  all) iosevka; google_sans_code; maple ;;
-  *) echo "usage: $0 [iosevka|google-sans-code|maple|all]"; exit 2 ;;
+  iosevka) iosevka ;; google-sans-code) google_sans_code ;; maple) maple ;; commit-mono) commit_mono ;;
+  all) iosevka; google_sans_code; maple; commit_mono ;;
+  *) echo "usage: $0 [iosevka|google-sans-code|maple|commit-mono|all]"; exit 2 ;;
 esac
