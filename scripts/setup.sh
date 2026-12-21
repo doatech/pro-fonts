@@ -14,6 +14,8 @@ MAPLE_URL=https://github.com/subframe7536/maple-font.git
 MAPLE_SHA=5ee93150fbafe59dc805c2f64ad879fd14c3ce78                # Maple Mono 7.000
 COMMIT_URL=https://github.com/eigilnikolajsen/commit-mono.git
 COMMIT_SHA=d407cd2bf8e01ca1db70544052fbbb9606406c3b               # Commit Mono 1.143 (CommitMonoV143-VF.ttf)
+JBM_URL=https://github.com/JetBrains/JetBrainsMono.git
+JBM_SHA=cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9                  # JetBrains Mono v2.304
 
 # ---- system packages --------------------------------------------------------------------------
 need=()
@@ -56,6 +58,7 @@ clone_tag "$SRC/iosevka"    "$IOSEVKA_URL" "$IOSEVKA_TAG"
 clone_tag "$SRC/googlesans-code" "$GSC_URL" "$GSC_TAG"
 clone_sha "$SRC/maple-font" "$MAPLE_URL" "$MAPLE_SHA"
 clone_sha "$SRC/commit-mono" "$COMMIT_URL" "$COMMIT_SHA" /src/fonts/fontlab/CommitMonoV143-VF.ttf /LICENSE-FONT
+clone_sha "$SRC/jetbrains-mono" "$JBM_URL" "$JBM_SHA" /fonts/variable /OFL.txt
 
 cat > "$W/env.sh" <<EOF
 export ROOT="$ROOT" W="$W" SRC="$SRC" FF_PY="$FF_PY" PY="$W/venv/bin/python" NF="$SRC/nerd-fonts"

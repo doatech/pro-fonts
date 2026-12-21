@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: scripts/build.sh [iosevka|google-sans-code|maple|commit-mono|all]   (run scripts/setup.sh once first)
+# Usage: scripts/build.sh [iosevka|google-sans-code|maple|commit-mono|jetbrains-mono|all]   (run scripts/setup.sh once first)
 # Result: fonts/<family>/*.ttf   (intermediates live in .work/, git-ignored)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$HERE/.."; . "$ROOT/.work/env.sh"
@@ -49,6 +49,14 @@ commit_mono() {  # upstream commits its variable font (wght 200-700, ital 0-1); 
   common_tail "$o" "Commit Mono Pro" CommitMonoPro "Version 1.143" commit-mono-pro --hint --ligatures
 }
 
+jetbrains_mono() {  # upstream commits its variable fonts (wght 100-800); ligatures are already in calt
+  local o="$W/jbm-out" u="$SRC/jetbrains-mono/fonts/variable"; rm -rf "$o"
+  local W6=100,200,300,400,500,700
+  "$PY" "$STEP/mkstatic.py" "$u/JetBrainsMono[wght].ttf" "$o/static" --weights $W6
+  "$PY" "$STEP/mkstatic.py" "$u/JetBrainsMono-Italic[wght].ttf" "$o/static" --weights $W6 --italic
+  common_tail "$o" "JetBrains Mono Pro" JetBrainsMonoPro "Version 2.304" jetbrains-mono-pro --hint --ligatures
+}
+
 common_tail() {  # $1 outdir $2 family $3 ps-prefix $4 version $5 fonts-dir-name [--hint] [--ligatures]
   local o=$1 fam=$2 ps=$3 ver=$4 dir=$5; shift 5; local hint=0 liga=""
   for x in "$@"; do [ "$x" = --hint ] && hint=1; [ "$x" = --ligatures ] && liga=--ligatures; done
@@ -65,7 +73,7 @@ common_tail() {  # $1 outdir $2 family $3 ps-prefix $4 version $5 fonts-dir-name
 }
 
 case "${1:-all}" in
-  iosevka) iosevka ;; google-sans-code) google_sans_code ;; maple) maple ;; commit-mono) commit_mono ;;
-  all) iosevka; google_sans_code; maple; commit_mono ;;
-  *) echo "usage: $0 [iosevka|google-sans-code|maple|commit-mono|all]"; exit 2 ;;
+  iosevka) iosevka ;; google-sans-code) google_sans_code ;; maple) maple ;; commit-mono) commit_mono ;; jetbrains-mono) jetbrains_mono ;;
+  all) iosevka; google_sans_code; maple; commit_mono; jetbrains_mono ;;
+  *) echo "usage: $0 [iosevka|google-sans-code|maple|commit-mono|jetbrains-mono|all]"; exit 2 ;;
 esac
