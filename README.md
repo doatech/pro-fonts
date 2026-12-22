@@ -6,13 +6,13 @@ Five monospaced coding fonts, patched with trimmed [Nerd Fonts](https://github.c
 |---|---|---|---|
 | **Iosevka Pro** | Thin, ExtraLight, Light, Regular, Medium, Bold | yes | [Iosevka](https://github.com/be5invis/Iosevka) 34.9.1, custom plan |
 | **Maple Mono Pro** | Thin, ExtraLight, Light, Regular, Medium, Bold | yes | [Maple Mono](https://github.com/subframe7536/maple-font) 7.000 |
-| **Google Sans Code Pro** | Light, Regular, Medium, SemiBold, Bold, ExtraBold | no | [Google Sans Code](https://github.com/googlefonts/googlesans-code) 7.001 |
+| **GSC Pro** | Light, Regular, Medium, SemiBold, Bold, ExtraBold | no | [Google Sans Code](https://github.com/googlefonts/googlesans-code) 7.001 |
 | **Commit Mono Pro** | ExtraLight, Light, Regular, Medium, SemiBold, Bold | yes | [Commit Mono](https://commitmono.com) 1.143 |
 | **JetBrains Mono Pro** | Thin, ExtraLight, Light, Regular, Medium, Bold | yes | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) 2.304 |
 
 ![Iosevka Pro](assets/iosevka-pro.png)
 ![Maple Mono Pro](assets/maple-mono-pro.png)
-![Google Sans Code Pro](assets/google-sans-code-pro.png)
+![GSC Pro](assets/gsc-pro.png)
 ![Commit Mono Pro](assets/commit-mono-pro.png)
 ![JetBrains Mono Pro](assets/jetbrains-mono-pro.png)
 
@@ -56,4 +56,8 @@ Nerd Fonts `adbd16a` (font-patcher 4.27.3), Iosevka `v34.9.1`, Google Sans Code 
 
 ## Licenses
 
-All fonts are under the SIL Open Font License 1.1; see `licenses/`. Google's [TRADEMARKS.md](licenses/GoogleSansCode-TRADEMARKS.md) restricts use of the "Google Sans Code" name, so check it before redistributing that family under this name.
+- **Fonts:** SIL Open Font License 1.1, with each upstream's copy in `licenses/`.
+- **Icons:** CC BY 4.0 (Codicons) and MIT (the rest); see [Icons-CREDITS.md](licenses/Icons-CREDITS.md).
+- **Scripts** in `scripts/`: [MIT](licenses/scripts-MIT.txt).
+
+These are unofficial modified versions, not affiliated with or endorsed by Google, JetBrains or any other upstream author. "Google Sans Code" is a trademark of Google LLC and "JetBrains Mono" is a trademark of JetBrains s.r.o. GSC Pro has its own name because of Google's [trademark terms](licenses/GoogleSansCode-TRADEMARKS.md).

@@ -27,7 +27,7 @@ google_sans_code() {  # Google ships fonts only as release assets; compile the u
   local W6=300,400,500,600,700,800     # upstream's wght axis is 300-800 (no Thin/ExtraLight possible)
   "$PY" "$STEP/mkstatic.py" "$o/vf/up.ttf" "$o/static" --weights $W6 --pin MONO=1           # MONO axis: 1 = monospaced
   "$PY" "$STEP/mkstatic.py" "$o/vf/it.ttf" "$o/static" --weights $W6 --pin MONO=1 --italic
-  common_tail "$o" "Google Sans Code Pro" GoogleSansCodePro "Version 7.001" google-sans-code-pro --hint
+  common_tail "$o" "GSC Pro" GSCPro "Version 7.001" gsc-pro --hint
 }
 
 maple() {     # Maple commits its compiled variable fonts, so no need to run its heavy build.py

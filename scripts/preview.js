@@ -15,7 +15,7 @@ const FAMILIES = {
   'iosevka-pro': { name: 'Iosevka Pro', ps: 'IosevkaPro', weights: W6, rows: LIGA_ROWS, last: LIGA_LAST },
   'maple-mono-pro': { name: 'Maple Mono Pro', ps: 'MapleMonoPro', weights: W6, rows: LIGA_ROWS, last: LIGA_LAST },
   'jetbrains-mono-pro': { name: 'JetBrains Mono Pro', ps: 'JetBrainsMonoPro', weights: W6, rows: LIGA_ROWS, last: LIGA_LAST },
-  'google-sans-code-pro': { name: 'Google Sans Code Pro', ps: 'GoogleSansCodePro',
+  'gsc-pro': { name: 'GSC Pro', ps: 'GSCPro',
     weights: [[300, 'Light'], [400, 'Regular'], [500, 'Medium'], [600, 'SemiBold'], [700, 'Bold'], [800, 'ExtraBold']],
     rows: ['0Oo 1lI| fn main() -> Result', 'let x => y != z === w', 'a g y 6 9 & @ $ % ?', 'if (a <= b && c >= d) {}',
       'fn main() { println!(); }', 'const x = 42;'], last: '|ab|cd|  \u2190 aligned' },
